@@ -267,13 +267,13 @@
 
 源码入口 · [`src/inbox/controller.ts`](MiMo-Code/packages/cli/src/inbox/controller.ts) · [`src/inbox/scheduler.ts`](MiMo-Code/packages/cli/src/inbox/scheduler.ts) · [`src/actor/waiter.ts`](MiMo-Code/packages/cli/src/actor/waiter.ts) · [`src/session/run-state.ts`](MiMo-Code/packages/cli/src/session/run-state.ts)
 
-### 41. 同一个修 Bug 任务，MiMo Code、Claude Code、Codex 怎么对比？
+### 41. [同一个修 Bug 任务，MiMo Code、Claude Code、Codex 怎么对比？](interview/41-mimo-claude-codex-source-comparison.md)
 
 用同一仓库、任务和验收条件，逐项比较循环结束、前缀缓存、溢出恢复、并行隔离和权限。追问：如何控制模型和环境差异，避免拿某一次体验当成架构结论？
 
 源码入口 · [`src/session/prompt.ts`](MiMo-Code/packages/cli/src/session/prompt.ts) · [`src/session/compaction.ts`](MiMo-Code/packages/cli/src/session/compaction.ts) · [`src/session/prefix-snapshot.ts`](MiMo-Code/packages/cli/src/session/prefix-snapshot.ts) · [`src/actor/spawn.ts`](MiMo-Code/packages/cli/src/actor/spawn.ts) · [`src/permission/index.ts`](MiMo-Code/packages/cli/src/permission/index.ts)
 
-### 42. 简历上写「读过 MiMo Code 源码」，面试官往下问该怎么答？
+### 42. [简历上写「读过 MiMo Code 源码」，面试官往下问该怎么答？](interview/42-source-reading-interview-deep-dive.md)
 
 用一条可验证主张做项目陈述，例如用失败用例讲清压缩或 Actor 取消。追问：指出自己确认过的代码、亲手复现的行为、建议的改造和衡量标准。
 
