@@ -235,7 +235,7 @@
 
 源码入口 · [`src/server/routes/instance/session.ts`](MiMo-Code/packages/cli/src/server/routes/instance/session.ts) · [`src/server/event.ts`](MiMo-Code/packages/cli/src/server/event.ts) · [`src/bus/index.ts`](MiMo-Code/packages/cli/src/bus/index.ts) · [`src/sync/index.ts`](MiMo-Code/packages/cli/src/sync/index.ts)
 
-### 36. 为什么服务端同一份代码，还要考虑实例与 Effect 的生命周期？
+### 36. [为什么服务端同一份代码，还要考虑实例与 Effect 的生命周期？](interview/36-instance-and-effect-lifecycle.md)
 
 从项目实例、服务 Layer 和进程适配讲资源归属与清理。追问：同时打开两个项目，怎样验证状态隔离和进程及时释放？
 
@@ -243,25 +243,25 @@
 
 ## 七、校招综合题与项目深挖
 
-### 37. 怎么证明一次改动让 Agent 更能完成任务？
+### 37. [怎么证明一次改动让 Agent 更能完成任务？](interview/37-agent-evaluation-and-regressions.md)
 
 以修复回归为例，从现有测试选断言，再设计任务级评测与基线，记录成功率、修改范围、轮数和成本。追问：如何区分模型变强和运行时改动带来的收益？
 
 源码入口 · [`test/session/processor-effect.test.ts`](MiMo-Code/packages/cli/test/session/processor-effect.test.ts) · [`test/workflow/verify-wow.test.ts`](MiMo-Code/packages/cli/test/workflow/verify-wow.test.ts) · [`src/session/trajectory.ts`](MiMo-Code/packages/cli/src/session/trajectory.ts)
 
-### 38. 同一个任务突然慢了三倍，怎么分段排查？
+### 38. [同一个任务突然慢了三倍，怎么分段排查？](interview/38-agent-latency-breakdown.md)
 
 从流式请求、工具输出、重试与指标入口找可观察信号，设计区分模型、工具、压缩和排队耗时的实验。追问：延迟涨了但缓存命中率没变，下一步查什么？
 
 源码入口 · [`src/session/llm.ts`](MiMo-Code/packages/cli/src/session/llm.ts) · [`src/session/processor.ts`](MiMo-Code/packages/cli/src/session/processor.ts) · [`src/session/retry.ts`](MiMo-Code/packages/cli/src/session/retry.ts) · [`src/metrics/subscriber.ts`](MiMo-Code/packages/cli/src/metrics/subscriber.ts)
 
-### 39. 系统设计题：怎么为大型单体仓库做一个迁移 Agent？
+### 39. [系统设计题：怎么为大型单体仓库做一个迁移 Agent？](interview/39-monorepo-migration-agent-design.md)
 
 把检索、分批执行、并行工作区、验证、恢复与人工确认落到同一道场景题。追问：一百个模块之间有依赖，怎样缩小失败重跑的范围？
 
 源码入口 · [`src/workflow/runtime.ts`](MiMo-Code/packages/cli/src/workflow/runtime.ts) · [`src/worktree/index.ts`](MiMo-Code/packages/cli/src/worktree/index.ts) · [`src/session/checkpoint.ts`](MiMo-Code/packages/cli/src/session/checkpoint.ts) · [`src/permission/index.ts`](MiMo-Code/packages/cli/src/permission/index.ts)
 
-### 40. 系统设计题：怎么在一个会话里保持低延迟，又能响应用户插话？
+### 40. [系统设计题：怎么在一个会话里保持低延迟，又能响应用户插话？](interview/40-session-steering-and-latency.md)
 
 用用户新指令与后台 Actor 汇报相撞的场景推演队列、调度与回填，再提出并发与性能测试。追问：哪些消息应抢占，哪些可以等当前工具结束？
 
