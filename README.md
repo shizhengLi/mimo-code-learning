@@ -109,19 +109,19 @@
 
 源码入口 · [`src/memory/service.ts`](MiMo-Code/packages/cli/src/memory/service.ts) · [`src/memory/write-gate.ts`](MiMo-Code/packages/cli/src/memory/write-gate.ts) · [`src/memory/fts-query.ts`](MiMo-Code/packages/cli/src/memory/fts-query.ts) · [`test/memory/cjk-migration.test.ts`](MiMo-Code/packages/cli/test/memory/cjk-migration.test.ts)
 
-### 16. 自动提炼记忆，如何防止把一次性猜测当成长期事实？
+### 16. [自动提炼记忆，如何防止把一次性猜测当成长期事实？](interview/16-auto-dream-memory-consolidation.md)
 
 走读 Auto Dream 的触发与写入链路，检查已有写入约束。追问：用户在不同会话给过相反偏好，如何验证新规则不会污染其他任务？
 
 源码入口 · [`src/session/auto-dream.ts`](MiMo-Code/packages/cli/src/session/auto-dream.ts) · [`src/memory/reconcile.ts`](MiMo-Code/packages/cli/src/memory/reconcile.ts) · [`src/tool/memory.ts`](MiMo-Code/packages/cli/src/tool/memory.ts) · [`test/session/auto-dream-memory-write.test.ts`](MiMo-Code/packages/cli/test/session/auto-dream-memory-write.test.ts)
 
-### 17. Agent 忘了昨天的排障过程，怎么找回一条关键命令？
+### 17. [Agent 忘了昨天的排障过程，怎么找回一条关键命令？](interview/17-history-search-and-original-parts.md)
 
 从 history 工具追到历史分块、索引和结果定位，比较会话回看与记忆检索的输入输出。追问：能否可靠找回某条工具输出的原文？
 
 源码入口 · [`src/tool/history.ts`](MiMo-Code/packages/cli/src/tool/history.ts) · [`src/history/service.ts`](MiMo-Code/packages/cli/src/history/service.ts) · [`src/history/chunk.ts`](MiMo-Code/packages/cli/src/history/chunk.ts) · [`src/history/fts-query.ts`](MiMo-Code/packages/cli/src/history/fts-query.ts)
 
-### 18. 导入 Claude Code 或 Codex 会话后，接着聊到底意味着什么？
+### 18. [导入 Claude Code 或 Codex 会话后，接着聊到底意味着什么？](interview/18-external-session-import.md)
 
 对照两个导入器、统一导入链路和测试夹具，检查消息、工具结果和来源标识怎样映射。追问：哪些状态必须重新建立，重复导入如何核对？
 
@@ -129,13 +129,13 @@
 
 ## 四、多智能体、消息与并行协作
 
-### 19. MiMo Code 里的 Agent、Actor、Team 和 Task 有什么区别？
+### 19. [MiMo Code 里的 Agent、Actor、Team 和 Task 有什么区别？](interview/19-agent-actor-team-task.md)
 
 分别查角色配置、Actor 实例、团队关系和任务登记，再追工具注册。追问：一个「调用子 Agent」在代码里怎样落到具体实例和会话？
 
 源码入口 · [`src/agent/agent.ts`](MiMo-Code/packages/cli/src/agent/agent.ts) · [`src/actor/schema.ts`](MiMo-Code/packages/cli/src/actor/schema.ts) · [`src/team/index.ts`](MiMo-Code/packages/cli/src/team/index.ts) · [`src/task/registry.ts`](MiMo-Code/packages/cli/src/task/registry.ts) · [`src/tool/registry.ts`](MiMo-Code/packages/cli/src/tool/registry.ts)
 
-### 20. 创建一个子 Agent，到底继承父会话的多少东西？
+### 20. [创建一个子 Agent，到底继承父会话的多少东西？](interview/20-subagent-context-and-permissions.md)
 
 从 ActorTool 到 spawn，检查 none/state/full、角色选择、工具白名单和权限继承。追问：复用上下文能省掉重复探索，也会带来哪些边界问题？
 
