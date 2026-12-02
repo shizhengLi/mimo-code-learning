@@ -205,31 +205,31 @@
 
 ## 六、模型适配、工作流和服务端
 
-### 31. 支持多个 Provider，为什么改个 base URL 远远不够？
+### 31. [支持多个 Provider，为什么改个 base URL 远远不够？](interview/31-provider-adapter-and-wire-compatibility.md)
 
 比对能力声明、工具 schema、消息转换和请求发送，读一个协议兼容测试。追问：工具 ID、空内容、严格 schema 的差异在哪一层收口？
 
 源码入口 · [`src/provider/provider.ts`](MiMo-Code/packages/cli/src/provider/provider.ts) · [`src/provider/capability-registry.ts`](MiMo-Code/packages/cli/src/provider/capability-registry.ts) · [`src/provider/transform.ts`](MiMo-Code/packages/cli/src/provider/transform.ts) · [`src/provider/host-transport.ts`](MiMo-Code/packages/cli/src/provider/host-transport.ts) · [`test/provider/strict-schema-wire.test.ts`](MiMo-Code/packages/cli/test/provider/strict-schema-wire.test.ts)
 
-### 32. 子任务该换小模型吗？
+### 32. [子任务该换小模型吗？](interview/32-workflow-model-routing.md)
 
 读模型目录、家族能力和 Workflow 模型路由。追问：摘要、代码编辑、验证分别怎么选模型，怎样用同一任务集衡量质量和成本？
 
 源码入口 · [`src/provider/models-catalog.ts`](MiMo-Code/packages/cli/src/provider/models-catalog.ts) · [`src/provider/xiaomi-family.ts`](MiMo-Code/packages/cli/src/provider/xiaomi-family.ts) · [`src/workflow/runtime.ts`](MiMo-Code/packages/cli/src/workflow/runtime.ts) · [`test/workflow/model-routing.test.ts`](MiMo-Code/packages/cli/test/workflow/model-routing.test.ts)
 
-### 33. 有 Agent Loop 了，为什么还要 Dynamic Workflow？
+### 33. [有 Agent Loop 了，为什么还要 Dynamic Workflow？](interview/33-dynamic-workflow-replay-and-retry.md)
 
 走读工作流解析、脚本运行、状态保存和重试，用有前置依赖的任务比较固定编排与模型自主判断。追问：中间节点失败，重跑节点还是重跑整个流程？
 
 源码入口 · [`src/workflow/resolve.ts`](MiMo-Code/packages/cli/src/workflow/resolve.ts) · [`src/workflow/runtime.ts`](MiMo-Code/packages/cli/src/workflow/runtime.ts) · [`src/workflow/persistence.ts`](MiMo-Code/packages/cli/src/workflow/persistence.ts) · [`test/workflow/retry.test.ts`](MiMo-Code/packages/cli/test/workflow/retry.test.ts)
 
-### 34. Goal 怎么判断「任务达成」，如何避免为了目标无限跑？
+### 34. [Goal 怎么判断「任务达成」，如何避免为了目标无限跑？](interview/34-goal-stop-condition.md)
 
 读取目标状态、评估结果与会话循环衔接，区分模型判断与可验证结果。追问：测试通过但需求漏掉一项，系统应该依赖哪些证据？
 
 源码入口 · [`src/session/goal.ts`](MiMo-Code/packages/cli/src/session/goal.ts) · [`src/session/prompt.ts`](MiMo-Code/packages/cli/src/session/prompt.ts) · [`test/session/goal.test.ts`](MiMo-Code/packages/cli/test/session/goal.test.ts)
 
-### 35. TUI 断开后，任务状态与事件如何继续处理？
+### 35. [TUI 断开后，任务状态与事件如何继续处理？](interview/35-tui-reconnect-and-state-recovery.md)
 
 从会话 API、事件总线和持久化投影寻找事实来源，区分实时增量与重新查询。追问：客户端漏掉事件后，怎样恢复可见状态？
 
