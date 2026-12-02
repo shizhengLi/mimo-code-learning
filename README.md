@@ -77,13 +77,13 @@
 
 源码入口 · [`src/tool/bash.ts`](MiMo-Code/packages/cli/src/tool/bash.ts) · [`src/tool/truncate.ts`](MiMo-Code/packages/cli/src/tool/truncate.ts) · [`src/session/prune.ts`](MiMo-Code/packages/cli/src/session/prune.ts) · [`src/session/compaction.ts`](MiMo-Code/packages/cli/src/session/compaction.ts)
 
-### 11. Checkpoint、会话压缩和代码快照分别恢复什么？
+### 11. [Checkpoint、会话压缩和代码快照分别恢复什么？](interview/11-checkpoint-and-snapshot.md)
 
 对比模型输入重建、历史压缩与工作区快照，跟读写入与恢复边界。追问：后台 Checkpoint 写到一半或超时，前台应该如何继续？
 
 源码入口 · [`src/session/checkpoint.ts`](MiMo-Code/packages/cli/src/session/checkpoint.ts) · [`src/session/boundary.ts`](MiMo-Code/packages/cli/src/session/boundary.ts) · [`src/session/compaction.ts`](MiMo-Code/packages/cli/src/session/compaction.ts) · [`src/snapshot/index.ts`](MiMo-Code/packages/cli/src/snapshot/index.ts) · [`test/session/checkpoint-watermark-transactional.test.ts`](MiMo-Code/packages/cli/test/session/checkpoint-watermark-transactional.test.ts)
 
-### 12. 换一个工具定义，为什么可能让下一轮缓存失效？
+### 12. [换一个工具定义，为什么可能让下一轮缓存失效？](interview/12-prompt-prefix-and-cache.md)
 
 读 MiMo 系统提示与工具前缀的哈希、冻结和轮换，再结合 Anthropic API 的缓存断点和 Codex 公开的提示构造，区分客户端前缀稳定与服务端缓存复用。追问：新增工具或变更权限时，如何权衡前缀稳定与配置及时生效？
 
@@ -91,19 +91,19 @@
 
 ## 三、会话持久化、记忆与恢复
 
-### 13. AGENTS.md 是怎么进入模型上下文的？
+### 13. [AGENTS.md 是怎么进入模型上下文的？](interview/13-project-instruction-loading.md)
 
 按配置来源、会话系统提示和文件读取后的规则补充逐段追踪。追问：仓库根与子目录的说明冲突时，运行时收集了什么，模型又看到了什么？
 
 源码入口 · [`src/config/config.ts`](MiMo-Code/packages/cli/src/config/config.ts) · [`src/session/instruction.ts`](MiMo-Code/packages/cli/src/session/instruction.ts) · [`src/session/system.ts`](MiMo-Code/packages/cli/src/session/system.ts) · [`src/tool/read.ts`](MiMo-Code/packages/cli/src/tool/read.ts) · [`test/session/instruction.test.ts`](MiMo-Code/packages/cli/test/session/instruction.test.ts)
 
-### 14. 持久化的完整聊天记录，等于下一轮发给模型的消息吗？
+### 14. [持久化的完整聊天记录，等于下一轮发给模型的消息吗？](interview/14-history-and-model-context.md)
 
 从 SQLite 会话表和消息投影出发，比较分页读历史与构建模型输入。追问：经过压缩和恢复后，UI 历史与模型输入为什么可以不同？
 
 源码入口 · [`src/session/session.sql.ts`](MiMo-Code/packages/cli/src/session/session.sql.ts) · [`src/session/session.ts`](MiMo-Code/packages/cli/src/session/session.ts) · [`src/session/message-v2.ts`](MiMo-Code/packages/cli/src/session/message-v2.ts) · [`src/session/projectors.ts`](MiMo-Code/packages/cli/src/session/projectors.ts)
 
-### 15. 长期记忆怎么写、怎么搜、为什么会搜不到？
+### 15. [长期记忆怎么写、怎么搜、为什么会搜不到？](interview/15-long-term-memory-search.md)
 
 读记忆服务、写入门控及 SQLite FTS 查询，核对中文检索测试。追问：召回命中但信息过时，谁负责纠正，如何评估？
 
