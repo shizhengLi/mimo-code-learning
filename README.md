@@ -173,31 +173,31 @@
 
 源码入口 · [`src/tool/registry.ts`](MiMo-Code/packages/cli/src/tool/registry.ts) · [`src/tool/tool.ts`](MiMo-Code/packages/cli/src/tool/tool.ts) · [`src/tool/invalid.ts`](MiMo-Code/packages/cli/src/tool/invalid.ts) · [`src/session/prompt.ts`](MiMo-Code/packages/cli/src/session/prompt.ts) · [`test/session/invalid-tool-cascade.test.ts`](MiMo-Code/packages/cli/test/session/invalid-tool-cascade.test.ts)
 
-### 26. Coding Agent 为什么常用 grep、局部 read、精确 edit？
+### 26. [Coding Agent 为什么常用 grep、局部 read、精确 edit？](interview/26-grep-read-edit.md)
 
 以定位一个函数并只改一处为例，比较搜索、分段读取、LSP 诊断和编辑的输入输出。追问：出现两个相同代码片段或文件被并发修改，工具如何反馈？
 
 源码入口 · [`src/tool/grep.ts`](MiMo-Code/packages/cli/src/tool/grep.ts) · [`src/tool/read.ts`](MiMo-Code/packages/cli/src/tool/read.ts) · [`src/tool/edit.ts`](MiMo-Code/packages/cli/src/tool/edit.ts) · [`src/lsp/diagnostic.ts`](MiMo-Code/packages/cli/src/lsp/diagnostic.ts) · [`test/tool/edit.test.ts`](MiMo-Code/packages/cli/test/tool/edit.test.ts)
 
-### 27. MCP 服务器很多，工具描述要每轮都发给模型吗？
+### 27. [MCP 服务器很多，工具描述要每轮都发给模型吗？](interview/27-mcp-deferred-tool-discovery.md)
 
 追踪 MCP 工具发现、按需搜索和可用工具集合更新。追问：首轮仍在连接、工具后来出现或 MCP 断开，各自怎样影响本轮请求？
 
 源码入口 · [`src/mcp/index.ts`](MiMo-Code/packages/cli/src/mcp/index.ts) · [`src/mcp/managed-client.ts`](MiMo-Code/packages/cli/src/mcp/managed-client.ts) · [`src/tool/mcp-tool-search.ts`](MiMo-Code/packages/cli/src/tool/mcp-tool-search.ts) · [`test/mcp/first-turn-wait.test.ts`](MiMo-Code/packages/cli/test/mcp/first-turn-wait.test.ts)
 
-### 28. Skills、MCP、Plugin 分别该用在什么地方？
+### 28. [Skills、MCP、Plugin 分别该用在什么地方？](interview/28-skills-mcp-and-plugins.md)
 
 比较仓库操作规范、外部服务接入和应用级扩展三种场景，沿发现、加载与调用定位区别。追问：哪些内容进入 prompt，哪些行为在程序层执行？
 
 源码入口 · [`src/skill/discovery.ts`](MiMo-Code/packages/cli/src/skill/discovery.ts) · [`src/tool/skill.ts`](MiMo-Code/packages/cli/src/tool/skill.ts) · [`src/mcp/index.ts`](MiMo-Code/packages/cli/src/mcp/index.ts) · [`src/plugin/index.ts`](MiMo-Code/packages/cli/src/plugin/index.ts)
 
-### 29. 权限审批、工具门控、沙箱解决的是同一个问题吗？
+### 29. [权限审批、工具门控、沙箱解决的是同一个问题吗？](interview/29-approval-gate-and-sandbox.md)
 
 追踪权限判定、交互批准和工作流隔离入口，同时对照 Codex 的公开实现。追问：无交互模式或子 Agent 权限传递时，如何验证执行范围？
 
 源码入口 · [`src/permission/evaluate.ts`](MiMo-Code/packages/cli/src/permission/evaluate.ts) · [`src/permission/index.ts`](MiMo-Code/packages/cli/src/permission/index.ts) · [`src/tool/gate.ts`](MiMo-Code/packages/cli/src/tool/gate.ts) · [`src/workflow/sandbox.ts`](MiMo-Code/packages/cli/src/workflow/sandbox.ts) · [`test/workflow/manifest-permission.test.ts`](MiMo-Code/packages/cli/test/workflow/manifest-permission.test.ts)
 
-### 30. 模型读到仓库文件里的指令，运行时靠什么限制副作用？
+### 30. [模型读到仓库文件里的指令，运行时靠什么限制副作用？](interview/30-repository-content-and-tool-boundaries.md)
 
 从文件读取、工具权限、工作区信任和外部目录入口分析防护边界。追问：用户只授权读仓库时，如何用测试验证超范围写入或访问会被拦截？
 
