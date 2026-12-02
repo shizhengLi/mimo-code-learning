@@ -45,7 +45,7 @@
 
 源码入口 · [`src/provider/error.ts`](MiMo-Code/packages/cli/src/provider/error.ts) · [`src/session/retry.ts`](MiMo-Code/packages/cli/src/session/retry.ts) · [`src/session/processor.ts`](MiMo-Code/packages/cli/src/session/processor.ts) · [`src/tool/settlement.ts`](MiMo-Code/packages/cli/src/tool/settlement.ts)
 
-### 06. 为什么 Agent 会原地打转，运行时能发现什么？
+### 06. [为什么 Agent 会原地打转，运行时能发现什么？](interview/06-loop-detection-and-recovery.md)
 
 用重复工具动作和重复文本两个例子走读检测与恢复。追问：编译、修复、再编译本来就会重复，如何避免误判？
 
@@ -53,27 +53,27 @@
 
 ## 二、上下文窗口、压缩与缓存
 
-### 07. 模型有 128K 窗口，Agent 实际能用多少？
+### 07. [模型有 128K 窗口，Agent 实际能用多少？](interview/07-context-window-budget.md)
 
 从模型限额、预留空间和上一轮 token 用量推导触发判断。追问：账单上的缓存 token、可用输入额度和输出额度各起什么作用？
 
 源码入口 · [`src/session/overflow.ts`](MiMo-Code/packages/cli/src/session/overflow.ts) · [`src/session/message-v2.ts`](MiMo-Code/packages/cli/src/session/message-v2.ts) · [`test/session/overflow.test.ts`](MiMo-Code/packages/cli/test/session/overflow.test.ts)
 
-### 08. 自动压缩究竟留下了什么？
+### 08. [自动压缩究竟留下了什么？](interview/08-compaction-projection.md)
 
 读 MiMo 的压缩触发、摘要、按 API 轮分组、文件清单和尾部保留，并与 Claude Code 公开的自动压缩和 `/compact` 行为对照。追问：为什么从最近 N 条消息切一刀，可能把工具调用与结果拆散？
 
 源码入口 · [`src/session/compaction.ts`](MiMo-Code/packages/cli/src/session/compaction.ts) · [`src/session/message-v2.ts`](MiMo-Code/packages/cli/src/session/message-v2.ts) · [`test/session/compaction-projection.test.ts`](MiMo-Code/packages/cli/test/session/compaction-projection.test.ts)
 
-### 09. 上下文溢出了，生成摘要的请求也超限怎么办？
+### 09. [上下文溢出了，生成摘要的请求也超限怎么办？](interview/09-context-overflow-recovery.md)
 
 比较 MiMo 的预防性压缩与请求溢出后的处理，核对失败回滚与回放边界，再检查 Codex 公开实现的压缩触发与恢复分支。追问：上一条用户消息很大，重放时怎样保住需求与附件的可用性？
 
 源码入口 · [`src/session/compaction.ts`](MiMo-Code/packages/cli/src/session/compaction.ts) · [`src/session/prompt.ts`](MiMo-Code/packages/cli/src/session/prompt.ts) · [`test/session/prompt-rebuild-loop.test.ts`](MiMo-Code/packages/cli/test/session/prompt-rebuild-loop.test.ts)
 
-### 10. 一次大日志为什么会同时打满上下文、拖慢客户端？
+### 10. [一次大日志为什么会同时打满上下文、拖慢客户端？](interview/10-tool-output-budget.md)
 
-分别跟踪工具执行时的截断、历史工具结果的裁剪和压缩时的处理。追问：原始错误恰好在被截掉的地方，后续还能怎么定位？
+分别跟踪命令输出的预览与归档、历史工具结果的压缩，以及 `SessionPrune` 的 Checkpoint 阈值。追问：原始错误恰好在被截掉的地方，后续还能怎么定位？
 
 源码入口 · [`src/tool/bash.ts`](MiMo-Code/packages/cli/src/tool/bash.ts) · [`src/tool/truncate.ts`](MiMo-Code/packages/cli/src/tool/truncate.ts) · [`src/session/prune.ts`](MiMo-Code/packages/cli/src/session/prune.ts) · [`src/session/compaction.ts`](MiMo-Code/packages/cli/src/session/compaction.ts)
 
