@@ -141,25 +141,25 @@
 
 源码入口 · [`src/tool/actor.ts`](MiMo-Code/packages/cli/src/tool/actor.ts) · [`src/actor/spawn.ts`](MiMo-Code/packages/cli/src/actor/spawn.ts) · [`src/actor/schema.ts`](MiMo-Code/packages/cli/src/actor/schema.ts) · [`test/session/context-inheritance.test.ts`](MiMo-Code/packages/cli/test/session/context-inheritance.test.ts) · [`test/permission/inherit.test.ts`](MiMo-Code/packages/cli/test/permission/inherit.test.ts)
 
-### 21. 父 Agent 什么时候等结果，什么时候可以自己继续？
+### 21. [父 Agent 什么时候等结果，什么时候可以自己继续？](interview/21-actor-wait-and-notification.md)
 
 跟踪 Actor 等待、结果回报、超时和取消传播。追问：子 Agent 已经完成但父 Agent 错过通知，会不会一直等？
 
 源码入口 · [`src/actor/waiter.ts`](MiMo-Code/packages/cli/src/actor/waiter.ts) · [`src/actor/notification.ts`](MiMo-Code/packages/cli/src/actor/notification.ts) · [`src/actor/return-header.ts`](MiMo-Code/packages/cli/src/actor/return-header.ts) · [`test/actor/cancel-cascade.test.ts`](MiMo-Code/packages/cli/test/actor/cancel-cascade.test.ts) · [`test/actor/no-completion-listener.test.ts`](MiMo-Code/packages/cli/test/actor/no-completion-listener.test.ts)
 
-### 22. 用户追加指令与子 Agent 汇报同时到达，怎么办？
+### 22. [用户追加指令与子 Agent 汇报同时到达，怎么办？](interview/22-inbox-claims-and-steering.md)
 
 走读 Inbox 的接收、领取、结算和唤醒，区分消息入队与模型实际看到消息。追问：领取后进程退出，重启如何避免重复消费或漏掉指令？
 
 源码入口 · [`src/inbox/controller.ts`](MiMo-Code/packages/cli/src/inbox/controller.ts) · [`src/inbox/inbox.ts`](MiMo-Code/packages/cli/src/inbox/inbox.ts) · [`src/inbox/sync.ts`](MiMo-Code/packages/cli/src/inbox/sync.ts) · [`test/inbox/queue-steer-integration.test.ts`](MiMo-Code/packages/cli/test/inbox/queue-steer-integration.test.ts)
 
-### 23. 两个 Agent 同时改一个文件，开 worktree 就够了吗？
+### 23. [两个 Agent 同时改一个文件，开 worktree 就够了吗？](interview/23-worktree-isolation-and-integration.md)
 
 对比共享目录与独立 worktree，从工作目录选择、写入冲突提示到测试确认。追问：两个分支各自测试通过，合并后仍失败，如何定位责任和验证最终结果？
 
 源码入口 · [`src/worktree/index.ts`](MiMo-Code/packages/cli/src/worktree/index.ts) · [`src/workflow/workspace.ts`](MiMo-Code/packages/cli/src/workflow/workspace.ts) · [`src/tool/merge-conflict-notice.ts`](MiMo-Code/packages/cli/src/tool/merge-conflict-notice.ts) · [`test/workflow/runtime-worktree.test.ts`](MiMo-Code/packages/cli/test/workflow/runtime-worktree.test.ts)
 
-### 24. 一个 Agent、多个子 Agent、Team，怎么选？
+### 24. [一个 Agent、多个子 Agent、Team，怎么选？](interview/24-single-agent-vs-team.md)
 
 以「跨模块修复并补测试」为例，对照 MiMo 的派发与回报、Claude Code 的 Subagents/Agent Teams，以及 Codex 公开实现。追问：如何用完成率、耗时、token 和冲突次数证明并行划算？
 
@@ -167,7 +167,7 @@
 
 ## 五、工具、扩展和权限
 
-### 25. 模型给出 JSON 后，谁把它变成真正的工具调用？
+### 25. [模型给出 JSON 后，谁把它变成真正的工具调用？](interview/25-tool-call-validation-and-execution.md)
 
 沿工具注册、参数校验、每轮工具解析和结果落盘检查执行契约。追问：参数非法时该报给模型什么，运行时怎样避免进入同一种失败循环？
 
