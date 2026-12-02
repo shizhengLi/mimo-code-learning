@@ -15,31 +15,31 @@
 
 ## 一、先讲清一次 Agent 请求
 
-### 01. MiMo Code 的架构怎么讲？
+### 01. [MiMo Code 的架构怎么讲？](interview/01-architecture.md)
 
 从 CLI、服务端与 SDK 三个入口往下读，标出会话、模型、工具和存储的分工。追问：相比 OpenCode，哪些能力是沿用的，哪些改动需要查上游提交才能归因？
 
 源码入口 · [`src/index.ts`](MiMo-Code/packages/cli/src/index.ts) · [`src/cli/cmd/run.ts`](MiMo-Code/packages/cli/src/cli/cmd/run.ts) · [`src/server/server.ts`](MiMo-Code/packages/cli/src/server/server.ts) · [`src/session/prompt.ts`](MiMo-Code/packages/cli/src/session/prompt.ts)
 
-### 02. 模型说「完成了」，Agent 凭什么结束？
+### 02. [模型说「完成了」，Agent 凭什么结束？](interview/02-agent-loop.md)
 
 走读用户消息写入、主循环、工具回填和退出分支。追问：Provider 返回 stop 但仍有工具调用，或者工具完成后没有最终文本，下一轮还跑吗？
 
 源码入口 · [`src/session/prompt.ts`](MiMo-Code/packages/cli/src/session/prompt.ts) · [`src/session/processor.ts`](MiMo-Code/packages/cli/src/session/processor.ts) · [`test/session/auto-resume-after-tools.test.ts`](MiMo-Code/packages/cli/test/session/auto-resume-after-tools.test.ts)
 
-### 03. 一个流式响应如何变成可保存的会话消息？
+### 03. [一个流式响应如何变成可保存的会话消息？](interview/03-streaming-message-persistence.md)
 
 跟踪文本增量、工具调用和收尾状态怎样写入 Message/Part，再看它们如何转成模型请求。追问：断流时半截工具调用怎么收尾？
 
 源码入口 · [`src/session/llm.ts`](MiMo-Code/packages/cli/src/session/llm.ts) · [`src/session/processor.ts`](MiMo-Code/packages/cli/src/session/processor.ts) · [`src/session/message-v2.ts`](MiMo-Code/packages/cli/src/session/message-v2.ts) · [`test/session/prompt-orphan-tool-parts.test.ts`](MiMo-Code/packages/cli/test/session/prompt-orphan-tool-parts.test.ts)
 
-### 04. 为什么同一个会话不能随便启动两个执行循环？
+### 04. [为什么同一个会话不能随便启动两个执行循环？](interview/04-run-ownership.md)
 
 从运行状态和执行所有权读重入、中断和迟到写入的处理。追问：旧请求尚未退干净，新请求马上进来，谁能提交结果？
 
 源码入口 · [`src/session/run-state.ts`](MiMo-Code/packages/cli/src/session/run-state.ts) · [`src/session/execution-ownership.ts`](MiMo-Code/packages/cli/src/session/execution-ownership.ts) · [`src/session/prompt.ts`](MiMo-Code/packages/cli/src/session/prompt.ts) · [`test/session/fenced-run.test.ts`](MiMo-Code/packages/cli/test/session/fenced-run.test.ts)
 
-### 05. 429、网络中断和工具失败可以共用一套重试吗？
+### 05. [429、网络中断和工具失败可以共用一套重试吗？](interview/05-retry-and-tool-settlement.md)
 
 跟踪 Provider 错误映射、会话重试及工具失败收尾。追问：命令可能已经执行成功，只是结果没有传回来，重试会造成什么副作用？
 
