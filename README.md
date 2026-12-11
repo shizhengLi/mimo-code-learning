@@ -4,6 +4,15 @@
 
 每篇从一个面试主问开始，正文计划先给 **60–90 秒口述答案**，再顺着一个具体输入读入口函数、关键分支和可观察结果，最后用一个失败场景回答追问，并用测试或最小复现验证。有跨产品对照的篇目会标明版本和证据来源。源码讲解以短代码片段、真实状态和输入输出为主。
 
+## 源码笔记
+
+- **Skill** · [01. MiMo Code 的 Skill 加载](notes/01-mimo-code-skill-loading.md) · [02. Skill 检索与路由](notes/02-mimo-code-skill-search.md) · [03. Codex 与 MiMo Code 的 Skill 对比](notes/03-codex-vs-mimo-code-skills.md)
+- **记忆** · [04. MiMo Code 的三层记忆](notes/04-mimo-code-memory.md) · [05. Codex 与 MiMo Code 的记忆对比](notes/05-codex-vs-mimo-code-memory.md)
+- **上下文压缩** · [06. MiMo Code 的压缩与面试追问](notes/06-mimo-code-context-compaction.md) · [07. Codex 的压缩原理](notes/07-codex-context-compaction.md)
+- **多 Agent** · [08. MiMo Code 与 Codex 的 Subagent 架构](notes/08-mimo-code-vs-codex-multi-agent.md)
+- **沙箱** · [09. 沙箱原理与两套实现对比](notes/09-sandbox-mimo-code-vs-codex.md)
+- **Checkpoint 与回滚** · [10. 两套系统如何恢复上下文、撤回对话和还原文件](notes/10-checkpoint-and-rollback-mimo-code-vs-codex.md)
+
 ## 面试复习路线
 
 - **阿里方向练习 · Agent 平台与工程落地**：04 → 27 → 29 → 31 → 33 → 39
